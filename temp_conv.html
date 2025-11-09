@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    .box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select, button {
+      margin: 10px;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🌡 Temperature Converter</h2>
+
+    <input type="number" id="temp" placeholder="Enter temperature"><br>
+
+    <label>From:</label>
+    <select id="from">
+      <option value="C">Celsius</option>
+      <option value="F">Fahrenheit</option>
+      <option value="K">Kelvin</option>
+    </select>
+
+    <label>To:</label>
+    <select id="to">
+      <option value="C">Celsius</option>
+      <option value="F">Fahrenheit</option>
+      <option value="K">Kelvin</option>
+    </select><br>
+
+    <button onclick="convert()">Convert</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function convert() {
+      let temp = document.getElementById("temp").value;
+      let from = document.getElementById("from").value;
+      let to = document.getElementById("to").value;
+      let result = document.getElementById("result");
+
+      if (temp === "") {
+        result.innerHTML = "Please enter a value!";
+        return;
+      }
+
+      temp = parseFloat(temp);
+      let converted;
+
+      if (from === to) converted = temp;
+      else if (from === "C" && to === "F") converted = (temp * 9/5) + 32;
+      else if (from === "C" && to === "K") converted = temp + 273.15;
+      else if (from === "F" && to === "C") converted = (temp - 32) * 5/9;
+      else if (from === "F" && to === "K") converted = ((temp - 32) * 5/9) + 273.15;
+      else if (from === "K" && to === "C") converted = temp - 273.15;
+      else if (from === "K" && to === "F") converted = ((temp - 273.15) * 9/5) + 32;
+
+      result.innerHTML = `Converted Value: ${converted.toFixed(2)} °${to}`;
+    }
+  </script>
+</body>
+</html>
